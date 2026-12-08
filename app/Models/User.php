@@ -29,4 +29,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function works(): HasMany
+    {
+        return $this->hasMany(Work::class);
+    }
 }
