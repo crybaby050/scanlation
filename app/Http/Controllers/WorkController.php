@@ -28,7 +28,7 @@ class WorkController extends Controller
 
         return view('works.show', [
             'work' => $work,
-            'chapters' => $work->chapters,
+            'chapters' => $work->chapters()->withCount('pages')->get(),
         ]);
     }
 

@@ -32,4 +32,13 @@ class Page extends Model
     {
         return $this->belongsTo(Chapter::class);
     }
+
+    public function humanSize(): string
+    {
+        if ($this->size_bytes >= 1048576) {
+            return number_format($this->size_bytes / 1048576, 1, ',', ' ').' Mo';
+        }
+
+        return number_format(max($this->size_bytes, 1) / 1024, 0, ',', ' ').' Ko';
+    }
 }

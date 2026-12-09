@@ -28,9 +28,11 @@ Route::middleware('auth')->group(function () {
         ->prefix('works/{work}/chapters/{chapter}/pages')
         ->name('works.chapters.pages.')
         ->group(function () {
+            Route::get('/', [PageController::class, 'index'])->name('index');
             Route::post('/', [PageController::class, 'store'])->name('store');
             Route::put('order', [PageController::class, 'reorder'])->name('reorder');
             Route::delete('{page}', [PageController::class, 'destroy'])->name('destroy');
             Route::get('{page}/image', [PageImageController::class, 'image'])->name('image');
+            Route::get('{page}/thumbnail', [PageImageController::class, 'thumbnail'])->name('thumbnail');
         });
 });

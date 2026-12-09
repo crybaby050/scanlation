@@ -9,6 +9,7 @@ use App\Models\Work;
 use App\Services\Import\ImageImporter;
 use App\Services\Import\Sources\UploadedFilesSource;
 use App\Services\Pages\PageOrganizer;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -16,6 +17,22 @@ use Illuminate\Support\Facades\Gate;
 
 class PageController extends Controller
 {
+    public function index(Work $work, Chapter $chapter): View
+    {
+        Gate::authorize('manage', $work);
+
+        $pages = $chapter->pages()->get();
+
+        return view('pages.index', [
+            'work' => $work,
+            'chapter' => $chapter,
+            'pages' => $pages,
+            'hashCounts' => $pages->countBy('sha256'),
+            'canEdit' => $chapter->canEditPages(),
+            'maxImageMb' => (int) round(config('scanlation.import.max_image_kb') / 1024),
+        ]);
+    }
+
     public function store(Request $request, Work $work, Chapter $chapter, ImageImporter $importer): JsonResponse|RedirectResponse
     {
         Gate::authorize('manage', $work);

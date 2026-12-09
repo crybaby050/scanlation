@@ -11,7 +11,7 @@
     <div class="actions">
         <a href="{{ route('works.edit', $work) }}" class="btn btn-secondary">Modifier</a>
         <form method="POST" action="{{ route('works.destroy', $work) }}"
-              data-confirm="Supprimer cette œuvre et tous ses chapitres ?">
+              data-confirm="Supprimer cette œuvre, tous ses chapitres et toutes leurs images ?">
             @csrf @method('DELETE')
             <button type="submit" class="btn btn-danger">Supprimer</button>
         </form>
@@ -35,9 +35,10 @@
             <span class="muted"> · {{ $chapter->status->label() }}</span>
         </div>
         <div class="actions">
+            <a href="{{ route('works.chapters.pages.index', [$work, $chapter]) }}" class="btn">Pages ({{ $chapter->pages_count }})</a>
             <a href="{{ route('works.chapters.edit', [$work, $chapter]) }}" class="btn btn-secondary">Modifier</a>
             <form method="POST" action="{{ route('works.chapters.destroy', [$work, $chapter]) }}"
-                  data-confirm="Supprimer ce chapitre ?">
+                  data-confirm="Supprimer ce chapitre et toutes ses pages ?">
                 @csrf @method('DELETE')
                 <button type="submit" class="btn btn-danger">Supprimer</button>
             </form>
