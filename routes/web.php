@@ -5,6 +5,7 @@ use App\Http\Controllers\ChapterController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PageImageController;
+use App\Http\Controllers\PageZipImportController;
 use App\Http\Controllers\WorkController;
 use Illuminate\Support\Facades\Route;
 
@@ -30,6 +31,7 @@ Route::middleware('auth')->group(function () {
         ->group(function () {
             Route::get('/', [PageController::class, 'index'])->name('index');
             Route::post('/', [PageController::class, 'store'])->name('store');
+            Route::post('zip', PageZipImportController::class)->name('zip');
             Route::put('order', [PageController::class, 'reorder'])->name('reorder');
             Route::delete('{page}', [PageController::class, 'destroy'])->name('destroy');
             Route::get('{page}/image', [PageImageController::class, 'image'])->name('image');

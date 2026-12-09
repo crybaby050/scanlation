@@ -31,6 +31,15 @@ return [
         // Limites par chapitre et par envoi.
         'max_pages_per_chapter' => 500,
         'max_files_per_request' => 50,
+
+        // Archives ZIP.
+        'zip' => [
+            'max_archive_mb' => 200,    // doit rester inférieur à upload_max_filesize (PHP)
+            'max_entries' => 2000,
+            'max_total_mb' => 1024,     // somme des tailles décompressées annoncées
+            'max_ratio' => 100,         // taux de compression maximal toléré
+            'ratio_floor_kb' => 1024,   // le taux n'est contrôlé que pour les fichiers d'au moins 1 Mo
+        ],
     ],
 
     'thumbnail' => [

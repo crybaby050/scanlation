@@ -200,3 +200,8 @@ input[type="checkbox"] { width: auto; }
 .pages-grid.reading .page-thumb { max-height: none; border-radius: 0; }
 .pages-grid.reading .page-actions,
 .pages-grid.reading .page-name { display: none; }
+
+/* ---------- Phase 2C : archive ZIP ---------- */
+
+.zip-panel { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #e1e4e8; }
+.zip-panel h3 { margin: 0 0 0.5rem; font-size: 1rem; }

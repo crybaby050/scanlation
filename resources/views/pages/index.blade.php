@@ -71,6 +71,34 @@
             <div class="progress-bar" id="import-bar"></div>
         </div>
         <p id="import-status" class="muted" aria-live="polite"></p>
+
+        <div class="zip-panel">
+            <h3>Importer une archive ZIP</h3>
+
+            <form id="zip-form" method="POST" enctype="multipart/form-data"
+                  action="{{ route('works.chapters.pages.zip', [$work, $chapter]) }}"
+                  data-url="{{ route('works.chapters.pages.zip', [$work, $chapter]) }}">
+                @csrf
+
+                <input type="file" id="zip-file" name="archive" accept=".zip,application/zip">
+                <p class="muted">
+                    Un seul fichier ZIP, {{ config('scanlation.import.zip.max_archive_mb') }} Mo maximum.
+                    Les images sont triées par nom (ordre naturel : page2 avant page10).
+                </p>
+
+                <label class="inline">
+                    <input type="checkbox" name="allow_duplicates" value="1"> Autoriser les doublons
+                </label>
+
+                <button type="submit" class="btn" id="zip-submit">Importer l'archive</button>
+            </form>
+
+            <div class="progress" id="zip-progress" hidden>
+                <div class="progress-bar" id="zip-bar"></div>
+            </div>
+            <p id="zip-status" class="muted" aria-live="polite"></p>
+        </div>
+
         <div id="import-results"></div>
     </section>
 @else
@@ -131,6 +159,7 @@
 @push('scripts')
     @if ($canEdit)
         <script src="{{ asset('js/pages-upload.js') }}" defer></script>
+        <script src="{{ asset('js/pages-zip.js') }}" defer></script>
         <script src="{{ asset('js/pages-reorder.js') }}" defer></script>
     @endif
     <script src="{{ asset('js/pages-view.js') }}" defer></script>
