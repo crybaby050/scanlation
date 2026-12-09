@@ -96,3 +96,107 @@ input[type="checkbox"] { width: auto; }
 }
 .error { color: #c53030; font-size: 0.85rem; margin: 0.25rem 0 0; }
 .muted { color: #616e7c; font-size: 0.9rem; }
+
+
+/* ---------- Phase 2B : pages d'un chapitre ---------- */
+
+[hidden] { display: none !important; }
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.link-button {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: #2f6fed;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.alert-error { background: #fde8e8; border-color: #f5b5b5; }
+.alert-error p { margin: 0; }
+
+.drop-zone {
+    border: 2px dashed #cbd2d9;
+    border-radius: 8px;
+    padding: 1.25rem;
+    text-align: center;
+    background: #fafbfc;
+    transition: background 0.15s, border-color 0.15s;
+}
+.drop-zone.dragging { border-color: #2f6fed; background: #eef3ff; }
+.drop-zone p { margin: 0.25rem 0; }
+.drop-zone .btn { margin-top: 0.25rem; }
+
+.progress { height: 0.6rem; background: #e4e7eb; border-radius: 999px; overflow: hidden; margin-top: 1rem; }
+.progress-bar { height: 100%; width: 0; background: #2f6fed; transition: width 0.2s; }
+
+.report-list { margin: 0.5rem 0 0; padding-left: 1.25rem; font-size: 0.9rem; }
+
+.reorder-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    background: #fff8e1;
+    border-color: #f0d58a;
+}
+.reorder-bar .btn { margin-top: 0; }
+
+.pages-grid {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 0.75rem;
+}
+.page-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background: #fff;
+    border: 1px solid #e1e4e8;
+    border-radius: 8px;
+}
+.page-card[draggable="true"] { cursor: grab; }
+.page-card.dragging { opacity: 0.4; }
+
+/* Une bande de webtoon très haute est coupée à 260 px dans la grille ; le mode lecture la montre en entier. */
+.page-thumb { display: block; max-height: 260px; overflow: hidden; border-radius: 4px; background: #e4e7eb; }
+.page-thumb img { display: block; width: 100%; height: auto; }
+
+.page-meta { display: flex; flex-direction: column; gap: 0.1rem; font-size: 0.85rem; }
+.page-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.badge {
+    align-self: flex-start;
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
+    color: #7a5b00;
+    background: #fff3cd;
+    border: 1px solid #f0d58a;
+    border-radius: 999px;
+}
+
+.page-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.page-actions form { margin: 0; }
+.page-actions .btn { margin-top: 0; padding: 0.25rem 0.5rem; font-size: 0.8rem; }
+
+/* Mode lecture */
+.pages-grid.reading { display: block; max-width: 900px; margin-left: auto; margin-right: auto; }
+.pages-grid.reading .page-card { border: 0; border-radius: 0; padding: 0 0 0.75rem; background: transparent; cursor: default; }
+.pages-grid.reading .page-thumb { max-height: none; border-radius: 0; }
+.pages-grid.reading .page-actions,
+.pages-grid.reading .page-name { display: none; }
