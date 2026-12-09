@@ -12,6 +12,12 @@ class Chapter extends Model
 {
     protected $fillable = ['number', 'title', 'source_url', 'status'];
 
+    // Même valeur par défaut que la colonne en base : un nouveau chapitre a toujours un statut,
+    // sans avoir besoin d'être rechargé depuis la base.
+    protected $attributes = [
+        'status' => 'created',
+    ];
+
     protected function casts(): array
     {
         return ['status' => ChapterStatus::class];
