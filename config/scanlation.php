@@ -13,15 +13,23 @@ return [
         'ja' => 'Japonais',
     ],
 
-    // Statuts d'un chapitre pour lesquels les pages peuvent être modifiées
-    // (import, suppression, réorganisation). Un futur statut qui doit verrouiller
-    // les pages (par exemple "OCR terminé") ne sera simplement pas ajouté ici.
+    // Statuts d'un chapitre pour lesquels les pages peuvent être modifiées.
     'pages_editable_statuses' => ['created', 'imported'],
 
     'import' => [
-        // Un dossier temporaire sans propriétaire actif est supprimé après ce délai.
         'staging_ttl_minutes' => 120,
-        // Un dossier plus récent que ce délai n'est jamais touché (création en cours).
         'staging_grace_minutes' => 5,
+
+        // Attente maximale du verrou d'un chapitre avant d'abandonner.
+        'lock_timeout_seconds' => 10,
+
+        // Limites par image.
+        'max_image_kb' => 15360,   // 15 Mo
+        'max_width' => 6000,
+        'max_height' => 60000,
+
+        // Limites par chapitre et par envoi.
+        'max_pages_per_chapter' => 500,
+        'max_files_per_request' => 50,
     ],
 ];

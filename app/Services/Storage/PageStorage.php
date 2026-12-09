@@ -4,11 +4,12 @@ namespace App\Services\Storage;
 
 use App\Models\Chapter;
 use App\Models\Work;
-use Illuminate\Contracts\Filesystem\Filesystem;
+use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
+use RuntimeException;
 use Throwable;
 
 /**
@@ -23,7 +24,7 @@ class PageStorage
 
     public const EXTENSIONS = ['jpg', 'png', 'webp'];
 
-    public function disk(): Filesystem
+    public function disk(): FilesystemAdapter
     {
         return Storage::disk(self::DISK);
     }
@@ -64,6 +65,35 @@ class PageStorage
         return $chapterDirectory.'/thumbs/'.$name.'.jpg';
     }
 
+    /**
+     * Déplace un fichier temporaire (chemin absolu) vers son emplacement définitif
+     * (chemin relatif au disque). Renommage atomique ; repli copie + suppression si
+     * le renommage est impossible. Lève une exception en cas d'échec.
+     */
+    public function moveIntoPlace(string $absoluteSource, string $relativeTarget): void
+    {
+        $this->assertSafePath($relativeTarget);
+
+        $target = $this->disk()->path($relativeTarget);
+        $directory = dirname($target);
+
+        if (! is_dir($directory) && ! @mkdir($directory, 0775, true) && ! is_dir($directory)) {
+            throw new RuntimeException('Impossible de créer le dossier de destination.');
+        }
+
+        if (@rename($absoluteSource, $target)) {
+            return;
+        }
+
+        if (! @copy($absoluteSource, $target)) {
+            @unlink($target);
+
+            throw new RuntimeException('Impossible de déplacer le fichier vers son emplacement définitif.');
+        }
+
+        @unlink($absoluteSource);
+    }
+
     public function deleteDirectory(string $directory): void
     {
         $this->assertSafePath($directory);
@@ -97,8 +127,7 @@ class PageStorage
     }
 
     /**
-     * Garde-fou : on ne supprime jamais en dehors de l'arborescence "users/".
-     * Ce contrôle n'est pas silencieux : une erreur de chemin est une erreur de programmation.
+     * Garde-fou : on ne touche jamais en dehors de l'arborescence "users/".
      */
     private function assertSafePath(string $path): void
     {
@@ -109,8 +138,7 @@ class PageStorage
 
     /**
      * Une suppression de fichier qui échoue après la validation ne doit pas faire planter
-     * la requête (les données sont déjà supprimées) : on journalise, et la commande
-     * d'audit (étape 2D) retrouvera les fichiers orphelins.
+     * la requête (les données sont déjà supprimées) : on journalise.
      */
     private function quietly(callable $operation): void
     {

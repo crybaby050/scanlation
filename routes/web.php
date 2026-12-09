@@ -3,6 +3,8 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ChapterController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\PageImageController;
 use App\Http\Controllers\WorkController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,4 +22,15 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('works.chapters', ChapterController::class)
         ->except(['index', 'show']);
+
+    // Pages d'un chapitre (Phase 2).
+    Route::scopeBindings()
+        ->prefix('works/{work}/chapters/{chapter}/pages')
+        ->name('works.chapters.pages.')
+        ->group(function () {
+            Route::post('/', [PageController::class, 'store'])->name('store');
+            Route::put('order', [PageController::class, 'reorder'])->name('reorder');
+            Route::delete('{page}', [PageController::class, 'destroy'])->name('destroy');
+            Route::get('{page}/image', [PageImageController::class, 'image'])->name('image');
+        });
 });
