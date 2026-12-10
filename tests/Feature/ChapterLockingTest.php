@@ -25,7 +25,7 @@ class ChapterLockingTest extends TestCase
 
     protected function tearDown(): void
     {
-        // Indispensable : un verrou resté ouvert bloquerait le TRUNCATE du test suivant.
+        // Indispensable : un verrou resté ouvert bloquerait aussi la suite des tests.
         try {
             $second = DB::connection('pgsql_second');
 
@@ -34,6 +34,11 @@ class ChapterLockingTest extends TestCase
             }
         } finally {
             DB::purge('pgsql_second');
+
+            // Ce test enregistre de vraies données (pas de transaction englobante). On les supprime
+            // pour ne pas fausser les tests suivants. Supprimer les utilisateurs supprime aussi leurs
+            // oeuvres, chapitres et pages (suppression en cascade).
+            DB::table('users')->delete();
 
             parent::tearDown();
         }
