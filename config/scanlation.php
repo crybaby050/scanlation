@@ -52,4 +52,10 @@ return [
         'memory_fraction' => 0.5,
         'jpeg_quality' => 80,
     ],
+
+    // Import par URL (Phase 2E). Aucun site n'est autorisé tant qu'un profil ne le déclare pas.
+    'url_import' => [
+        // https uniquement par défaut. Si true : http sur le port 80 est aussi accepté.
+        'allow_http' => false,
+    ],
 ];
