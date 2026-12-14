@@ -19,7 +19,7 @@ class UrlGuard
      */
     public function validate(string $url, array $allowedHosts): ValidatedTarget
     {
-        $url = trim($url);
+        $url = trim($url, " \t\r\n");
 
         // 1. Forme : aucun espace, caractère de contrôle, octet non ASCII ni antislash.
         if ($url === '' || strlen($url) > self::MAX_LENGTH || preg_match('/[\x00-\x20\x7F-\xFF\\\\]/', $url) === 1) {

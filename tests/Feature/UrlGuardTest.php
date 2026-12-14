@@ -115,6 +115,7 @@ class UrlGuardTest extends TestCase
             'https://[::1]/', 'https://[2001:db8::1]:443/', 'https://exämple.com/', 'javascript:alert(1)',
             'data:text/html,test', 'https://site.example.com:/', 'https://site.example.com:abc/',
             'https://site.example.com/'.str_repeat('a', 2100),
+            "\x00https://site.example.com/", "https://site.example.com/\x0b", "\x0chttps://site.example.com/",
         ];
 
         foreach ($malformed as $url) {
