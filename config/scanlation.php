@@ -57,5 +57,13 @@ return [
     'url_import' => [
         // https uniquement par défaut. Si true : http sur le port 80 est aussi accepté.
         'allow_http' => false,
+        'user_agent' => 'ScanlationLocal/1.0',
+        'connect_timeout_seconds' => 5,
+        'request_timeout_seconds' => 20,
+        'max_redirects' => 3,
+        'max_attempts' => 3,       // tentative initiale comprise
+        'retry_delays' => [2, 5],
+        'max_retry_after_seconds' => 30,
+        'max_html_bytes' => 2 * 1024 * 1024,
     ],
 ];
