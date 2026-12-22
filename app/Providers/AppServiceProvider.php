@@ -9,6 +9,9 @@ use App\Services\Net\HostResolver;
 use App\Services\Net\HttpTransport;
 use App\Services\Net\SystemClock;
 use Illuminate\Support\ServiceProvider;
+use App\Services\Import\Url\ChapterExtractor;
+use App\Services\Import\Url\ExtractorRegistry;
+use App\Services\Import\Url\HtmlSelectorExtractor;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -17,6 +20,15 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(HostResolver::class, DnsHostResolver::class);
         $this->app->bind(HttpTransport::class, CurlTransport::class);
         $this->app->bind(Clock::class, SystemClock::class);
+        $this->app->singleton(ExtractorRegistry::class, function ($app) {
+            $registry = new ExtractorRegistry;
+
+            $registry->register(
+                $app->make(HtmlSelectorExtractor::class)
+            );
+
+            return $registry;
+        });
     }
 
     public function boot(): void
