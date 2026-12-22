@@ -9,7 +9,6 @@ use App\Services\Net\HostResolver;
 use App\Services\Net\HttpTransport;
 use App\Services\Net\SystemClock;
 use Illuminate\Support\ServiceProvider;
-use App\Services\Import\Url\ChapterExtractor;
 use App\Services\Import\Url\ExtractorRegistry;
 use App\Services\Import\Url\HtmlSelectorExtractor;
 

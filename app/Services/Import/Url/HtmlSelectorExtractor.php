@@ -106,10 +106,6 @@ final class HtmlSelectorExtractor implements ChapterExtractor
                     );
                 }
             );
-
-            if ($images !== []) {
-                break;
-            }
         }
 
         if ($images === []) {
